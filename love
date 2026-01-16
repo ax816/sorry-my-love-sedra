@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رسالة اعتذار</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    text-align: center;
+    background: #ffd6e8;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* كلمة سوري */
+#sorry {
+    font-size: 48px;
+    color: #cc0044;
+    min-height: 60px;
+    z-index: 2;
+}
+
+/* زر يهتز */
+button {
+    margin-top: 25px;
+    background: #ff4d88;
+    border: none;
+    color: white;
+    font-size: 22px;
+    padding: 12px 35px;
+    border-radius: 30px;
+    cursor: pointer;
+    display: none;
+    z-index: 2;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    animation: shake 1.2s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+    100% { transform: translateX(0); }
+}
+
+#output {
+    margin-top: 20px;
+    font-size: 26px;
+    color: #cc0044;
+    padding: 0 20px;
+    min-height: 80px;
+    z-index: 2;
+}
+
+/* القلوب */
+.heart {
+    position: absolute;
+    color: red;
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="sorry"></div>
+<button id="startBtn">كلك</button>
+<div id="output"></div>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_7b7c3c4c9c.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* كتابة SORRY حرف حرف */
+const text = "SORRY 💔";
+let i = 0;
+function typeSorry() {
+    if (i < text.length) {
+        document.getElementById("sorry").textContent += text.charAt(i);
+        i++;
+        setTimeout(typeSorry, 300);
+    } else {
+        document.getElementById("startBtn").style.display = "block";
+    }
+}
+typeSorry();
+
+/* قلوب تطير */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 30) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 300);
+
+/* الرسائل */
+const words = [
+    "اني آسف سيدرا، غالي سويته وياها ❤️❤️💔",
+    "اتمنى تسامحيني، وكل الي بدر مني بسبب سوء الفهم يا سيدرتي انتي ❤️",
+    "أحبچ من كل قلبي وما أريد غير رضاچ 💕"
+];
+
+let index = 0;
+let musicPlayed = false;
+
+document.getElementById("startBtn").addEventListener("click", () => {
+    document.getElementById("sorry").style.display = "none";
+    document.getElementById("output").textContent = words[index];
+    if (index < words.length - 1) index++;
+
+    if (!musicPlayed) {
+        document.getElementById("music").play();
+        musicPlayed = true;
+    }
+});
+</script>
+
+</body>
+</html>
